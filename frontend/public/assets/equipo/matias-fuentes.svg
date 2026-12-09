@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Retrato ilustrado (maqueta)">
+  <defs>
+    <radialGradient id="bg" cx="35%" cy="28%" r="85%"><stop offset="0" stop-color="#d3ebe7"/><stop offset="1" stop-color="#7fc3ba"/></radialGradient>
+    <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3557"/><stop offset="1" stop-color="#1d3557" stop-opacity=".82"/></linearGradient>
+  </defs>
+  <rect width="240" height="240" fill="url(#bg)"/>
+  
+  <path d="M40 240 C42 196 74 172 120 172 C166 172 198 196 200 240 Z" fill="url(#sh)"/>
+  <path d="M104 150 L136 150 L138 178 C128 188 112 188 102 178 Z" fill="#c08d66"/>
+  <path d="M100 176 C108 188 132 188 140 176 L146 184 C134 200 106 200 94 184 Z" fill="#ffffff" fill-opacity=".22"/>
+  <ellipse cx="120" cy="112" rx="40" ry="46" fill="#d9a77f"/>
+  <ellipse cx="80" cy="116" rx="7" ry="10" fill="#c08d66"/><ellipse cx="160" cy="116" rx="7" ry="10" fill="#c08d66"/>
+  <path d="M80 100 C78 66 102 52 122 52 C148 52 164 70 160 100 C156 88 146 80 132 78 C116 76 98 80 86 92 Z" fill="#1f1a17"/>
+  <circle cx="105" cy="116" r="3.6" fill="#2b2b2b"/><circle cx="135" cy="116" r="3.6" fill="#2b2b2b"/>
+  <path d="M110 136 C116 141 124 141 130 136" stroke="#8a4b34" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="98" cy="128" rx="7" ry="4" fill="#e2725b" fill-opacity=".18"/><ellipse cx="142" cy="128" rx="7" ry="4" fill="#e2725b" fill-opacity=".18"/>
+</svg>

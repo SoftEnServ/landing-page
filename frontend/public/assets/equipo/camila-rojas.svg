@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Retrato ilustrado (maqueta)">
+  <defs>
+    <radialGradient id="bg" cx="35%" cy="28%" r="85%"><stop offset="0" stop-color="#f6d9c8"/><stop offset="1" stop-color="#e9a27f"/></radialGradient>
+    <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8d84"/><stop offset="1" stop-color="#2f8d84" stop-opacity=".82"/></linearGradient>
+  </defs>
+  <rect width="240" height="240" fill="url(#bg)"/>
+  <path d="M72 112 C66 64 98 44 120 44 C146 44 176 62 170 116 L176 182 C160 196 80 196 64 182 Z" fill="#3b2418"/>
+  <path d="M40 240 C42 196 74 172 120 172 C166 172 198 196 200 240 Z" fill="url(#sh)"/>
+  <path d="M104 150 L136 150 L138 178 C128 188 112 188 102 178 Z" fill="#dba886"/>
+  <path d="M100 176 C108 188 132 188 140 176 L146 184 C134 200 106 200 94 184 Z" fill="#ffffff" fill-opacity=".22"/>
+  <ellipse cx="120" cy="112" rx="40" ry="46" fill="#f1c7a5"/>
+  <ellipse cx="80" cy="116" rx="7" ry="10" fill="#dba886"/><ellipse cx="160" cy="116" rx="7" ry="10" fill="#dba886"/>
+  <path d="M80 104 C80 70 102 56 122 56 C146 56 162 72 160 104 C150 86 128 78 104 84 C94 88 86 96 80 104 Z" fill="#3b2418"/>
+  <circle cx="105" cy="116" r="3.6" fill="#2b2b2b"/><circle cx="135" cy="116" r="3.6" fill="#2b2b2b"/>
+  <path d="M110 136 C116 141 124 141 130 136" stroke="#8a4b34" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="98" cy="128" rx="7" ry="4" fill="#e2725b" fill-opacity=".18"/><ellipse cx="142" cy="128" rx="7" ry="4" fill="#e2725b" fill-opacity=".18"/>
+</svg>

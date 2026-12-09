@@ -1,0 +1,93 @@
+/* Estilos comunes de las secciones del panel (Equipo, Servicios, Empresa) */
+    :host { display: block; }
+    .muted { color: var(--muted); }
+    .tall { display: inline-block; }
+    .head h1 { margin: 0; font-size: 1.7rem; color: var(--heading); font-variant-caps: small-caps; }
+    .head p { margin: 6px 0 24px; max-width: 680px; }
+    .notice { padding: 16px; border-radius: 14px; border: 1px dashed var(--danger); color: var(--danger); }
+
+    .item { display: grid; grid-template-columns: auto 1fr; gap: 16px; padding: 16px 18px; margin-bottom: 16px; border-radius: 20px;
+      background: var(--card-bg); box-shadow: var(--card-shadow); transition: opacity .2s; }
+    .item.is-hidden .item__body { opacity: .62; }
+    .item__side { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .pos { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: var(--surface);
+      background: var(--rust); box-shadow: var(--neo-bevel-color), var(--neo-raise-sm); }
+    .arrow { width: 30px; height: 28px; border-radius: 8px; display: grid; place-items: center; cursor: pointer; color: var(--heading);
+      background: var(--surface); border: 1px solid var(--line); box-shadow: var(--neo-bevel), var(--neo-raise-sm); }
+    .arrow:active { box-shadow: var(--neo-press); }
+    .arrow:disabled { opacity: .35; cursor: default; box-shadow: none; }
+
+    .item__body { display: grid; gap: 12px; min-width: 0; }
+    .top { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+    .photo-box { display: grid; justify-items: center; gap: 6px; }
+    .photo { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; padding: 4px; background: var(--input-bg); box-shadow: var(--input-depth); }
+    .photo.is-busy { opacity: .45; }
+    .photo-btn { position: relative; font-size: .74rem; font-weight: 700; color: var(--teal); cursor: pointer; padding: 4px 10px;
+      border-radius: 8px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--neo-bevel), var(--neo-raise-sm); white-space: nowrap; }
+    .photo-btn:hover { border-color: var(--teal); }
+    .photo-btn.is-disabled { opacity: .5; cursor: default; }
+    .photo-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+    .photo-del { font-size: .72rem; }
+    .f { display: grid; gap: 4px; font-weight: 400; min-width: 0; }
+    .f--grow { flex: 1 1 200px; }
+    .f > span, .links__title, .new__title { font-size: .72rem; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: .05em; }
+    .f small { font-weight: 500; color: var(--muted); text-transform: none; letter-spacing: 0; margin-left: 4px; }
+    input[type='text'], input[type='email'], input[type='url'], select {
+      box-sizing: border-box; width: 100%; padding: 9px 12px; border-radius: 12px; font: inherit; font-size: .9rem; color: var(--ink);
+      background: var(--input-bg); border: 1px solid var(--input-line); box-shadow: var(--input-depth); }
+    input:focus, select:focus { outline: none; box-shadow: var(--input-depth-focus); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+
+    .switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; padding-bottom: 8px; font-weight: 600; font-size: .82rem; }
+    .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .switch__track { width: 40px; height: 22px; border-radius: 11px; background: var(--input-bg); box-shadow: var(--input-depth); position: relative; transition: background-color .2s; }
+    .switch__track::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%;
+      background: var(--surface); box-shadow: 0 1px 3px rgba(0, 0, 0, .35); transition: translate .2s; }
+    .switch input:checked + .switch__track { background: var(--teal); }
+    .switch input:checked + .switch__track::after { translate: 18px 0; }
+    .switch input:focus-visible + .switch__track { outline: 2px solid var(--teal); outline-offset: 2px; }
+    .switch__txt { min-width: 52px; color: var(--heading); }
+
+    .links { display: grid; gap: 8px; }
+    .link-row { display: grid; grid-template-columns: 150px 1fr auto; gap: 8px; align-items: center; }
+    .x { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+      cursor: pointer; box-shadow: var(--neo-bevel), var(--neo-raise-sm); }
+    .x:hover { color: var(--danger); }
+    .add { justify-self: start; background: none; border: 1px dashed var(--line); border-radius: 10px; padding: 6px 12px; font: inherit;
+      font-size: .82rem; font-weight: 600; color: var(--teal); cursor: pointer; }
+    .add:hover { border-color: var(--teal); }
+
+    .foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 32px; }
+    .state { font-size: .78rem; color: var(--teal); font-weight: 600; }
+    .state.is-err { color: var(--danger); }
+    .actions { display: flex; align-items: center; gap: 12px; }
+    .confirm { font-size: .82rem; font-weight: 600; color: var(--danger); }
+    .link { background: none; border: 0; padding: 0; font: inherit; font-size: .8rem; color: var(--muted); text-decoration: underline; cursor: pointer; }
+    .link--danger { color: var(--danger); }
+    .btn--sm { padding: 6px 14px; font-size: .8rem; }
+    .btn:disabled { opacity: .45; cursor: default; box-shadow: none; transform: none; }
+    .btn--danger { background: var(--danger); color: #fff; border: 0; }
+
+    .new { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 16px 18px; border-radius: 20px; border: 1px dashed var(--line); }
+    .new__title { flex-basis: 100%; }
+    .new input { flex: 1 1 200px; width: auto; }
+
+    @media (max-width: 860px) {
+      .grid2 { grid-template-columns: 1fr; }
+      .link-row { grid-template-columns: 1fr auto; }
+      .link-row select { grid-column: 1 / -1; }
+    }
+
+/* Textos largos y selector de íconos (Servicios) */
+textarea { box-sizing: border-box; width: 100%; resize: vertical; padding: 9px 12px; border-radius: 12px; font: inherit; font-size: .9rem;
+  line-height: 1.45; color: var(--ink); background: var(--input-bg); border: 1px solid var(--input-line); box-shadow: var(--input-depth); }
+textarea:focus { outline: none; box-shadow: var(--input-depth-focus); }
+.icon-prev { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; flex: none;
+  color: var(--surface); background: var(--rust); box-shadow: var(--neo-bevel-color), var(--neo-raise-sm); }
+.icon-prev svg { width: 28px; height: 28px; }
+.f--icon { flex: 0 1 240px; }
+.over { color: var(--danger) !important; font-weight: 700; }
+    textarea { box-sizing: border-box; width: 100%; resize: vertical; padding: 9px 12px; border-radius: 12px; font: inherit; font-size: .9rem;
+      line-height: 1.5; color: var(--ink); background: var(--input-bg); border: 1px solid var(--input-line); box-shadow: var(--input-depth); }
+    textarea:focus { outline: none; box-shadow: var(--input-depth-focus); }
+    .over { color: var(--danger) !important; font-weight: 700; }
