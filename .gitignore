@@ -1,4 +1,5 @@
 node_modules/
 dist/
 .angular/
+deploy/nginx/conf.d/*.conf
 .env
