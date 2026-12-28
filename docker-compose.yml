@@ -1,16 +1,17 @@
 services:
   db:
-    image: postgres:17-alpine
+    image: postgres:19
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-ses}
-      POSTGRES_USER: ${POSTGRES_USER:-ses}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ses}
+      POSTGRES_DB: ${POSTGRES_DB:?Falta POSTGRES_DB en .env}
+      POSTGRES_USER: ${POSTGRES_USER:?Falta POSTGRES_USER en .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en .env}
+      PGDATA: /var/lib/postgresql/data          # ruta fija dentro del contenedor (no depende de la versión)
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - ../../databases/landingpage:/var/lib/postgresql/data   # datos en ~/Documents/projects/databases/landingpage
       - ./db/init:/docker-entrypoint-initdb.d:ro
     ports:
-      - "${DB_PORT:-5434}:5432"   # acceso desde tu PC (pgAdmin, DBeaver) en localhost:5434
+      - "${DB_PORT:-5433}:5432"   # acceso desde tu PC (pgAdmin, DBeaver) en localhost:5434
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
@@ -23,9 +24,9 @@ services:
     environment:
       DB_HOST: db
       DB_PORT: 5432
-      DB_NAME: ${POSTGRES_DB:-ses}
-      DB_USER: ${POSTGRES_USER:-ses}
-      DB_PASSWORD: ${POSTGRES_PASSWORD:-ses}
+      DB_NAME: ${POSTGRES_DB:?Falta POSTGRES_DB en .env}
+      DB_USER: ${POSTGRES_USER:?Falta POSTGRES_USER en .env}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en .env}
       PORT: 3000
       # Correo de contacto (ver README: contraseña de aplicación de Gmail)
       SMTP_HOST: ${SMTP_HOST:-smtp.gmail.com}
@@ -33,7 +34,7 @@ services:
       SMTP_SECURE: ${SMTP_SECURE:-true}
       SMTP_USER: ${SMTP_USER:-}
       SMTP_PASS: ${SMTP_PASS:-}
-      MAIL_TO: ${MAIL_TO:-contact@softenserv.cl}
+      MAIL_TO: ${MAIL_TO:-info@softenserv.cl}
       MAIL_FROM: ${MAIL_FROM:-}
       # Código inicial del panel de administración (6 dígitos). Solo se usa si la base aún no tiene uno;
       # para cambiarlo: docker compose exec api node scripts/admin-code.js 123456
@@ -51,9 +52,6 @@ services:
     build: ./frontend
     restart: unless-stopped
     ports:
-      - "${WEB_PORT:-8080}:80"
+      - "${WEB_PORT:-80}:80"
     depends_on:
       - api
-
-volumes:
-  pgdata:
