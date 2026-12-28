@@ -1,11 +1,11 @@
 services:
   db:
     ports: !override
-      - "127.0.0.1:5434:5432"
+      - "127.0.0.1:5433:5432"
 
   web:
     ports: !override
-      - "127.0.0.1:8080:80"
+      - "127.0.0.1:80:80"
 
   proxy:
     image: nginx:1.27-alpine
